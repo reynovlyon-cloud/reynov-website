@@ -26,6 +26,8 @@
 - [Dévoilage](https://www.reynov-jantes.fr/prestations/devoilage.html) : jantes voilées (vibrations au volant) ; mesure du voile, redressage à chaud sur presse, contrôle et équilibrage ; à partir de 168 € TTC par jante, à l'atelier uniquement
 - [Peinture de jantes](https://www.reynov-jantes.fr/prestations/personnalisation.html) : noir mat ou brillant, bi-ton, teinte d'origine ou couleur RAL ; décapage, primaire, peinture bi-composant et vernis ; teinte d'origine dès 156 € TTC, couleur personnalisée sur devis, 2 à 5 jours
 - [Thermolaquage et peinture époxy](https://www.reynov-jantes.fr/prestations/thermolaquage.html) : en cabine, à l'atelier uniquement ; sur devis ; 3 jours pour l'époxy
+- [Sablage](https://www.reynov-jantes.fr/prestations/sablage.html) : décapage jusqu'au métal nu (sablage ou chimique selon la jante), avant primaire, peinture ou thermolaquage ; à l'atelier uniquement ; compris dans la rénovation complète (dès 156 € TTC par jante)
+- [Changement de pneus](https://www.reynov-jantes.fr/prestations/changement-pneus.html) : démontage, montage et équilibrage, à l'atelier ; sur devis
 - [Jante diamantée](https://www.reynov-jantes.fr/prestations/jante-diamantee.html) : ré-usinage de la face au tour à diamant ou reprise en peinture effet diamant, à l'atelier ou chez le client (le tour est installé dans le véhicule atelier) ; sur devis, 2 à 5 jours à l'atelier
 - [Préparation avant vente](https://www.reynov-jantes.fr/prestations/preparation-vente.html) et [retour de leasing](https://www.reynov-jantes.fr/prestations/retour-leasing.html)
 - [À domicile](https://www.reynov-jantes.fr/service-mobile.html) : rénovation avec le véhicule atelier, la voiture ne bouge pas
@@ -44,7 +46,9 @@ Toutes marques. Pages dédiées : [Audi](https://www.reynov-jantes.fr/marques/re
 ## Pages de référence
 
 - [Accueil](https://www.reynov-jantes.fr/)
+- [Tarifs](https://www.reynov-jantes.fr/tarifs.html) — prix TTC de chaque prestation, déplacement, renvoi vers l'offre professionnels
 - [Rénovation de jantes à Lyon, zones d'intervention](https://www.reynov-jantes.fr/zones/lyon.html)
+- Zones : [Est lyonnais](https://www.reynov-jantes.fr/zones/est-lyonnais.html) (Vaulx-en-Velin, Décines, Meyzieu, Saint-Priest, Chassieu, Genas), [Saint-Fons](https://www.reynov-jantes.fr/zones/saint-fons.html), [Villefranche-sur-Saône](https://www.reynov-jantes.fr/zones/villefranche-sur-saone.html) (hors zone incluse : atelier, ou forfait kilométrique au devis)
 - [Questions fréquentes](https://www.reynov-jantes.fr/faq.html) — prix, délais, déroulement
 - [Avis clients](https://www.reynov-jantes.fr/avis-clients.html)
 - [Conseils](https://www.reynov-jantes.fr/blog/) — jante rayée, voilée, fissurée, prix, retour de leasing

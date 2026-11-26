@@ -12,7 +12,9 @@ const ROOT = path.join(__dirname, '..');
 
 // Pages renommées ou retirées : chemin d'origine -> équivalent actuel
 const MOVED = {
-  '/blog/prix-reparation-jante-lyon-2025.html': '/blog/prix-reparation-jante-lyon.html',
+  '/blog/prix-reparation-jante-lyon-2025.html': '/tarifs.html',
+  '/blog/prix-reparation-jante-lyon.html': '/tarifs.html',
+  '/blog/prix-renovation-jante.html': '/tarifs.html',
   '/blog/epoxy-ou-peinture-pistolet-jante-difference-lyon.html': '/blog/peinture-epoxy-jantes-haut-de-gamme-collection.html',
   '/blog/reconditionnement-jante-mercedes-lyon.html': '/blog/renovation-jante-mercedes-lyon.html',
   '/a-propos.html': '/',   // page « à propos » retirée en avril 2026 : la présentation de l'entreprise est sur l'accueil
