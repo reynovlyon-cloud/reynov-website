@@ -118,10 +118,14 @@ const upload = multer({
 });
 
 // ── Tracking visites pages HTML ───────────────────────────────
+// Robots et outils (moteurs de recherche, aperçus de liens WhatsApp ou Facebook, surveillance, scripts, IA) : pas comptés
+// comme visites, pour que les statistiques du CRM ne montrent que de vrais visiteurs (décidé avec le gérant le 30/11/2026).
+const ROBOT_UA = /bot\b|bot\/|crawl|spider|slurp|curl|wget|python|httpclient|okhttp|java\/|go-http|node-fetch|axios|headless|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|preview|facebookexternalhit|facebot|embedly|whatsapp|telegram|discord|skype|slack|ahrefs|semrush|mj12|petalbot|yandex|baidu|bytespider|gptbot|claude|perplexity|ccbot|scrapy/i;
 app.use((req, res, next) => {
   if (req.method === 'GET' && !req.path.startsWith('/api') && !req.path.startsWith('/admin')) {
     const ext = path.extname(req.path);
-    if (ext === '.html' || ext === '') db.logVisit();
+    const ua = req.get('user-agent') || '';
+    if ((ext === '.html' || ext === '') && ua && !ROBOT_UA.test(ua)) db.logVisit();
   }
   next();
 });
