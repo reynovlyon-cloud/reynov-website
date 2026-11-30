@@ -1,10 +1,11 @@
 // Relances des demandes auxquelles REYNOV a déjà répondu (devis envoyé ou réponse donnée) et qui n'ont pas de suite.
 // Ce module ne fait que CALCULER les échéances et PRÉPARER les textes : rien n'est envoyé sans un clic dans le CRM.
-//  - 1re relance 3 jours après le dernier message envoyé, 2e relance 4 jours plus tard, dernière relance 7 jours plus tard ;
+//  - 1re relance 3 jours après le dernier message envoyé, puis une relance toutes les 2 semaines (2e à J+17, dernière à J+31) ;
+//    décidé le 30/11/2026 avec le gérant : moins de relances, la première reste rapide car c'est là que les clients répondent le plus ;
 //  - un message du client (e-mail reçu ou « le client a répondu ») remet le compteur à zéro ;
 //  - une demande gagnée, perdue, avec rendez-vous, avec devis accepté ou avec « ne plus relancer » n'est jamais relancée.
 const DAY = 86400000;
-const DELAYS = [3, 4, 7];                 // jours d'attente avant la 1re, la 2e et la dernière relance
+const DELAYS = [3, 14, 14];               // jours d'attente avant la 1re, la 2e et la dernière relance
 const MAX = DELAYS.length;
 const STALE_DAYS = 30;                    // au-delà, la demande est ancienne : pas de rappel automatique (relance manuelle possible)
 

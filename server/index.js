@@ -825,6 +825,25 @@ function dailyProgram(user) {
 }
 app.get('/api/crm/today', (req, res) => res.json({ ok: true, data: dailyProgram(req.user) }));
 
+// ── Résumé du matin : e-mail à REYNOV (GMAIL_USER) seulement, du lundi au samedi à 7 h 30 (server/resume.js). RESUME_MATIN=0 pour l'arrêter ──
+const resume = require('./resume').create({
+  db, dailyProgram, sendEmail, gmailUser: GMAIL_USER, host: CANONICAL_HOST, testMode: process.env.CRM_TEST_MODE === '1', dataDir: db.DATA_DIR,
+  enabled: process.env.RESUME_MATIN !== '0',
+});
+resume.start();
+app.get('/api/crm/resume', (req, res) => {
+  if (req.user.role !== 'admin') return res.status(403).json({ ok: false, error: 'Réservé à l\'administrateur.' });
+  res.json({ ok: true, data: resume.statut() });
+});
+app.get('/api/crm/resume/apercu', (req, res) => {
+  if (req.user.role !== 'admin') return res.status(403).json({ ok: false, error: 'Réservé à l\'administrateur.' });
+  res.setHeader('Cache-Control', 'no-store'); res.type('html').send(resume.html());
+});
+app.post('/api/crm/resume/envoyer', async (req, res) => {   // essai : envoyé à GMAIL_USER seulement, ne compte pas comme le résumé du jour
+  if (req.user.role !== 'admin') return res.status(403).json({ ok: false, error: 'Réservé à l\'administrateur.' });
+  try { res.json({ ok: true, data: await resume.envoyer({ force: true }) }); } catch (e) { res.status(502).json({ ok: false, error: 'Envoi impossible : ' + e.message }); }
+});
+
 // ── CRM : équipe ──
 app.get('/api/crm/users/basic', (_req, res) => res.json({ ok: true, data: db.usersList().filter(u => u.active !== false).map(u => ({ id: u.id, name: u.name, role: u.role })) }));
 app.get('/api/crm/users', (_req, res) => res.json({ ok: true, data: db.usersList() }));
