@@ -2,6 +2,8 @@ name: Surveillance du site
 
 # Vérifie toutes les 30 minutes que le site répond. En cas d'échec, GitHub envoie un e-mail
 # au propriétaire du dépôt (Notifications -> Actions).
+# Les pages sont vérifiées en HEAD : le serveur ne compte que les GET dans les statistiques de visites du CRM,
+# la surveillance n'y ajoute donc aucune fausse visite (depuis le 30/11/2026 ; avant, 3 pages ouvertes en GET à chaque passage).
 on:
   schedule:
     - cron: '*/30 * * * *'
@@ -14,21 +16,31 @@ jobs:
     steps:
       - name: Pages et API répondent
         run: |
+          # $1 = adresse, $2 = code attendu, $3 = méthode (HEAD pour les pages : pas comptées comme visites)
           check() {
             for attempt in 1 2 3; do
-              code=$(curl -s -o /tmp/body -w '%{http_code}' --max-time 20 "$1" || echo 000)
-              [ "$code" = "200" ] && return 0
+              if [ "${3:-GET}" = "HEAD" ]; then
+                code=$(curl -s -I -o /dev/null -w '%{http_code}' --max-time 20 "$1" || echo 000)
+              else
+                code=$(curl -s -o /tmp/body -w '%{http_code}' --max-time 20 "$1" || echo 000)
+              fi
+              [ "$code" = "$2" ] && return 0
               sleep 15
             done
-            echo "::error::$1 répond $code"
+            echo "::error::$1 répond $code (attendu $2)"
             return 1
           }
-          check https://www.reynov-jantes.fr/
-          grep -q "REYNOV" /tmp/body || { echo "::error::L'accueil ne contient pas REYNOV"; exit 1; }
-          check https://www.reynov-jantes.fr/devis.html
-          check https://www.reynov-jantes.fr/prestations/renovation.html
-          check https://www.reynov-jantes.fr/api/health
-          check https://www.reynov-jantes.fr/sitemap.xml
+          B=https://www.reynov-jantes.fr
+          check $B/ 200 HEAD
+          check $B/devis.html 200 HEAD
+          check $B/tarifs.html 200 HEAD
+          check $B/prestations/renovation.html 200 HEAD
+          check $B/prestations/reparation.html 200 HEAD
+          check $B/blog/prix-renovation-jante.html 301 HEAD
+          check $B/api/health 200
+          check $B/sitemap.xml 200
+          check $B/llms.txt 200
+          grep -q "REYNOV" /tmp/body || { echo "::error::llms.txt ne contient pas REYNOV : le site ne sert peut-être plus ses fichiers"; exit 1; }
       - name: Certificat HTTPS valide plus de 14 jours
         run: |
           end=$(echo | openssl s_client -servername www.reynov-jantes.fr -connect www.reynov-jantes.fr:443 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
@@ -37,5 +49,5 @@ jobs:
           [ "$days" -gt 14 ] || { echo "::error::Certificat HTTPS proche de l'expiration ($days j)"; exit 1; }
       - name: Redirections canoniques
         run: |
-          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 https://reynov-jantes.fr/ || echo 000)
+          code=$(curl -s -I -o /dev/null -w '%{http_code}' --max-time 20 https://reynov-jantes.fr/ || echo 000)
           echo "apex -> $code (attendu : 301 ou 200 selon la redirection OVH)"
