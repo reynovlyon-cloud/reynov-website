@@ -50,7 +50,7 @@ ${showPreheader && preheader ? `<div style="display:none;font-size:1px;line-heig
     <tr><td bgcolor="${INK}" class="px" style="padding:30px 46px;font-family:${FONT};">
       <p style="margin:0 0 10px;font-size:12px;line-height:1.8;color:#b9b9c0;">REYNOV · 47 chemin du Pras, 69350 La Mulatière · <a href="tel:${TEL}" style="color:#ffffff;text-decoration:none;">${PHONE}</a></p>
       <p style="margin:0 0 14px;font-size:12px;line-height:1.8;"><a href="${siteUrl}" style="color:#ffffff;text-decoration:underline;">reynov-jantes.fr</a></p>
-      <p style="margin:0;font-size:11px;line-height:1.7;color:#7c7c85;">REYNOV SAS · SIRET 105 819 098 00016. ${noteHtml || esc(note) || 'Vous recevez cet e-mail suite à votre échange avec REYNOV.'}</p>
+      <p style="margin:0;font-size:11px;line-height:1.7;color:#7c7c85;">REY GROUP, SAS au capital de 1&nbsp;000&nbsp;€ · RCS Lyon 105&nbsp;819&nbsp;098 · SIRET 105&nbsp;819&nbsp;098&nbsp;00010 · TVA&nbsp;FR71&nbsp;105&nbsp;819&nbsp;098.<br>${noteHtml || esc(note) || 'Vous recevez cet e-mail suite à votre échange avec REYNOV.'}</p>
     </td></tr>
   </table>
 </td></tr></table></body></html>`;
