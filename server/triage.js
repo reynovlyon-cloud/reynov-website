@@ -184,8 +184,8 @@ function buildReply(lead, tri, catOverride) {
     lines.push('');
   }
   if (atelierOnly) lines.push('Dépôt à l\'atelier : 47 chemin du Pras, 69350 La Mulatière, 15 minutes avant l\'heure du rendez-vous.');
-  else if (domicile && tri.wheels && tri.wheels < 3) lines.push('Le déplacement à domicile est inclus à partir de 3 jantes (Lyon et 10 à 15 km autour) : pour ' + (tri.wheels === 1 ? 'une jante' : tri.wheels + ' jantes') + ', nous vous accueillons à l\'atelier, 47 chemin du Pras, 69350 La Mulatière.');
-  else if (domicile) lines.push('Intervention à domicile possible à partir de 3 jantes, déplacement inclus à Lyon (1er au 9e) et 10 à 15 km autour (terrain privé, sol plat, prise électrique à proximité). Au-delà, et jusqu\'à 20 à 30 km autour de Lyon, un forfait kilométrique est indiqué dans le devis.');
+  else if (domicile && tri.wheels && tri.wheels < 3) lines.push('Le déplacement à domicile est inclus à partir de 3 jantes à Lyon (1er au 9e) et de 4 jantes jusqu\'à 15 à 20 km autour : pour ' + (tri.wheels === 1 ? 'une jante' : tri.wheels + ' jantes') + ', nous vous accueillons à l\'atelier, 47 chemin du Pras, 69350 La Mulatière.');
+  else if (domicile) lines.push('Intervention à domicile possible : déplacement inclus à partir de 3 jantes à Lyon (1er au 9e) et de 4 jantes jusqu\'à 15 à 20 km autour (garage privé, cour ou place en extérieur, sol plat, prise électrique à proximité). Au-delà, et jusqu\'à 20 à 30 km autour de Lyon, un forfait kilométrique est indiqué dans le devis.');
   lines.push('Le devis est gratuit et sans engagement.');
   lines.push('');
   lines.push(tri.urgency === 'haute' ? 'Vous avez une échéance : dites-moi la date et je regarde le premier créneau possible.' : 'Je peux vous proposer un créneau dès cette semaine : quelle est votre disponibilité ?');
@@ -225,7 +225,7 @@ const ANTHROPIC_URL = process.env.ANTHROPIC_API_URL || 'https://api.anthropic.co
 const AI_SYSTEM = `Tu es l'assistant commercial de REYNOV, atelier de rénovation de jantes à Lyon. Tu analyses une demande client et proposes une réponse courte, chaleureuse et professionnelle, en français, sans emoji.
 FAITS AUTORISÉS (n'en invente aucun autre) :
 - Prix : à un particulier, annonce toujours le prix TTC ; à un professionnel, le prix HT.
-- Rénovation de jantes : à partir de 156 € TTC par jante (130 € HT pour un professionnel) ; 24 à 48 h par jante en atelier ; possible à domicile à partir de 3 jantes (terrain privé, sol plat, prise électrique) ou en atelier quel que soit le nombre de jantes.
+- Rénovation de jantes : à partir de 156 € TTC par jante (130 € HT pour un professionnel) ; 24 à 48 h par jante en atelier ; possible à domicile à partir de 3 jantes à Lyon (1er au 9e) ou de 4 jantes autour (terrain privé, sol plat, prise électrique) ou en atelier quel que soit le nombre de jantes.
 - Dévoilage : à partir de 168 € TTC par jante (140 € HT pour un professionnel) ; uniquement en atelier.
 - Soudure de jante fissurée (TIG) : à partir de 168 € TTC par jante (140 € HT pour un professionnel) ; uniquement en atelier ; si la jante n'est pas réparable en sécurité, on le dit avant de commencer.
 - Personnalisation (couleur, bi-ton, brossé, poli diamant) : sur devis, 2 à 4 jours (jusqu'à 5 pour poli diamant et bi-ton).
@@ -234,7 +234,7 @@ FAITS AUTORISÉS (n'en invente aucun autre) :
 - N'annonce aucune garantie : REYNOV n'en propose pas dans ses messages.
 - Horaires : du lundi au samedi, de 9h à 19h (fermé le dimanche).
 - Écris « notre atelier de Lyon » ; donne l'adresse complète seulement pour un dépôt.
-- Déplacement inclus à Lyon (1er au 9e) et dans un rayon de 10 à 15 km autour de Lyon, à partir de 3 jantes. En dessous de 3 jantes : accueil à l'atelier. Au-delà de la zone : forfait kilométrique indiqué dans le devis.
+- Déplacement inclus à partir de 3 jantes à Lyon (1er au 9e) et à partir de 4 jantes dans un rayon de 15 à 20 km autour de Lyon. Avec moins de jantes : accueil à l'atelier, sans minimum. Au-delà de la zone, et jusqu'à 20 à 30 km autour de Lyon : forfait kilométrique indiqué dans le devis.
 - Atelier : 47 chemin du Pras, 69350 La Mulatière (déposer le véhicule 15 minutes avant l'heure du rendez-vous). Téléphone / WhatsApp : 06 61 45 35 27.
 RÈGLES : vouvoyer toujours le client (jamais de tutoiement) ; ne jamais annoncer d'autre prix que ceux ci-dessus ; pour tout le reste, dire « sur devis après photos ». Si des informations manquent, les demander (photos, marque/modèle, taille des jantes, ville, nombre de jantes). Écrire « {{prenom}} » à la place du prénom. Réponse de 90 à 170 mots, signée « L'équipe REYNOV ».
 Réponds UNIQUEMENT par un objet JSON : {"summary": string (max 110 caractères), "categories": array parmi ["monochrome","biton","devoilage","fissure","diamantee","epoxy","renovation","perso","leasing","vente","pro","autre"], "urgency": "haute"|"normale", "wheels": number|null, "missing": array parmi ["photos","vehicule","taille","ville","nombre"], "reply_subject": string, "reply_body": string}`;
