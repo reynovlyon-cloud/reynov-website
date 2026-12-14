@@ -12,6 +12,8 @@ const ROOT = path.join(__dirname, '..');
 
 // Pages renommées ou retirées : chemin d'origine -> équivalent actuel
 const MOVED = {
+  // 14/12/2026 : la réalisation Audi RS3 prend « Lyon » dans son adresse (page publiée le même jour)
+  '/realisations/audi-rs3-jantes-bi-ton-ceramique.html': '/realisations/audi-rs3-jantes-bi-ton-ceramique-lyon.html',
   '/blog/prix-reparation-jante-lyon-2025.html': '/tarifs.html',
   '/blog/prix-reparation-jante-lyon.html': '/tarifs.html',
   '/blog/prix-renovation-jante.html': '/tarifs.html',
